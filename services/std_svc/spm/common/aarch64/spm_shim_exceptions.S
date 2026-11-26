@@ -77,6 +77,16 @@ vector_entry SynchronousExceptionA64, .spm_shim_exceptions
 	cmp	x30, #EC_AARCH64_SYS
 	b.eq	handle_sys_trap
 
+	/* MM-fuzz crash oracle: any other exception from the SP (S-EL0) is a fault
+	 * (OOB/wild access, undef, etc.) = a crash. Tell the LibAFL host via the
+	 * sync-exit opcode (x0 = cmd, x1 = ELR/crash PC, x2 = FAR/fault addr); under
+	 * the fuzzer QEMU returns to the host, which records ExitKind::Crash and
+	 * restores the snapshot, so the panic spin below never runs. */
+	mrs	x1, elr_el1
+	mrs	x2, far_el1
+	mov	x0, #0x0A12
+	.inst	0x66f23a0f
+
 	/* Fail in all the other cases */
 	b	panic
 
