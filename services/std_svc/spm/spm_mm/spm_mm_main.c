@@ -339,10 +339,12 @@ uint64_t spm_mm_smc_handler(uint32_t smc_fid,
 		case MM_SP_MEMORY_ATTRIBUTES_GET_AARCH64:
 			INFO("Received MM_SP_MEMORY_ATTRIBUTES_GET_AARCH64 SMC\n");
 
-			if (sp_ctx.state != SP_STATE_RESET) {
-				WARN("MM_SP_MEMORY_ATTRIBUTES_GET_AARCH64 is available at boot time only\n");
-				SMC_RET1(handle, SPM_MM_NOT_SUPPORTED);
-			}
+			/*
+			 * MM-fuzz stand: upstream restricts GET/SET to boot
+			 * (SP_STATE_RESET). Relaxed here so the StandaloneMM dynamic
+			 * HeapGuard can set guard pages no-access at runtime. Fuzzing
+			 * build only - do NOT ship.
+			 */
 
 			/* x2 = page_count - 1 */
 			page_count = x2 + 1;
@@ -358,10 +360,7 @@ uint64_t spm_mm_smc_handler(uint32_t smc_fid,
 		case MM_SP_MEMORY_ATTRIBUTES_SET_AARCH64:
 			INFO("Received MM_SP_MEMORY_ATTRIBUTES_SET_AARCH64 SMC\n");
 
-			if (sp_ctx.state != SP_STATE_RESET) {
-				WARN("MM_SP_MEMORY_ATTRIBUTES_SET_AARCH64 is available at boot time only\n");
-				SMC_RET1(handle, SPM_MM_NOT_SUPPORTED);
-			}
+			/* MM-fuzz: runtime attribute changes allowed (see GET above). */
 			SMC_RET1(handle,
 				 spm_memory_attributes_set_smc_handler(
 					&sp_ctx, x1, x2, x3));
