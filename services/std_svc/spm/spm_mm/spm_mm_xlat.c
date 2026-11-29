@@ -157,9 +157,9 @@ int spm_memory_attributes_set_smc_handler(sp_context_t *sp_ctx,
 	size_t size = (size_t) (pages_count * PAGE_SIZE);
 	uint32_t attributes = (uint32_t) smc_attributes;
 
-	INFO("  Start address  : 0x%lx\n", base_va);
-	INFO("  Number of pages: %i (%zi bytes)\n", (int) pages_count, size);
-	INFO("  Attributes     : 0x%x\n", attributes);
+	VERBOSE("  Start address  : 0x%lx\n", base_va);
+	VERBOSE("  Number of pages: %i (%zi bytes)\n", (int) pages_count, size);
+	VERBOSE("  Attributes     : 0x%x\n", attributes);
 
 	spin_lock(&mem_attr_smc_lock);
 

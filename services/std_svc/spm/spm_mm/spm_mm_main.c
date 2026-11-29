@@ -337,7 +337,7 @@ uint64_t spm_mm_smc_handler(uint32_t smc_fid,
 			spm_sp_synchronous_exit(x1);
 
 		case MM_SP_MEMORY_ATTRIBUTES_GET_AARCH64:
-			INFO("Received MM_SP_MEMORY_ATTRIBUTES_GET_AARCH64 SMC\n");
+			VERBOSE("Received MM_SP_MEMORY_ATTRIBUTES_GET_AARCH64 SMC\n");
 
 			/*
 			 * MM-fuzz stand: upstream restricts GET/SET to boot
@@ -358,7 +358,7 @@ uint64_t spm_mm_smc_handler(uint32_t smc_fid,
 			}
 
 		case MM_SP_MEMORY_ATTRIBUTES_SET_AARCH64:
-			INFO("Received MM_SP_MEMORY_ATTRIBUTES_SET_AARCH64 SMC\n");
+			VERBOSE("Received MM_SP_MEMORY_ATTRIBUTES_SET_AARCH64 SMC\n");
 
 			/* MM-fuzz: runtime attribute changes allowed (see GET above). */
 			SMC_RET1(handle,
